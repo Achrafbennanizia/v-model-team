@@ -1,0 +1,7 @@
+{
+  "name": "v-model-team",
+  "owner": { "name": "Achraf Bennani" },
+  "plugins": [
+    { "name": "v-model-team", "source": "./plugins/v-model-team", "description": "V-model engineering skill and the vm-* agent team." }
+  ]
+}

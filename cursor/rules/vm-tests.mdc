@@ -1,0 +1,13 @@
+---
+description: Test writing rules
+globs: **/*.test.*, **/*.spec.*, **/*_test.*, **/test_*.py, **/tests/**, **/test/**, **/__tests__/**, **/androidTest/**, **/*Test.kt, **/*Test.java, **/*Tests.swift
+alwaysApply: false
+---
+# Test rules
+
+- Cover the cases: normal; empty, null and missing; boundaries; invalid and malicious input; dependency errors and timeouts; two or more devices; offline, reconnect and duplicate delivery; restart mid-operation; old and new versions; permission denied; load at the budget.
+- Deterministic: inject the clock and random seeds; wait on conditions with a timeout, never fixed sleeps; isolate state between tests.
+- Name tests after the requirement or finding ID they prove.
+- Real dependencies through Testcontainers where cheap; WireMock or msw for HTTP; Toxiproxy for network faults.
+- Never delete, skip or loosen a test to make it pass.
+- Details: .claude/skills/v-model-engineering/references/tracks.md (Test case design).

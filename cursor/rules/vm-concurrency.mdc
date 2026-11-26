@@ -1,0 +1,14 @@
+---
+description: Rules for concurrent, parallel, distributed and multi-device code such as threads, coroutines, async tasks, queues, sync, retries and messaging
+globs:
+alwaysApply: false
+---
+# Concurrency and multi-device rules
+
+- Pick the pattern first: task or data decomposition, fork-join, pipeline, map-reduce, master-worker, producer-consumer, barrier, actor. Shrink the serial part before adding threads (Amdahl's law).
+- Prefer confinement, immutability and message passing to locks. If you lock: one global lock order, timeouts, short critical sections.
+- Every remote call has a timeout; retries use exponential backoff with jitter, and only for idempotent or keyed operations.
+- Assume at-least-once delivery and no ordering across devices: unique message IDs, dedupe, per-entity versions; never order by device clocks.
+- Offline writes go to a persistent outbox; the conflict policy is explicit and tested with concurrent edits.
+- Use library primitives (executors, coroutines, Rayon, errgroup, Resilience4j); run race detectors where available.
+- Details: .claude/skills/v-model-engineering/references/patterns.md (Concurrency and parallel; Distributed and resilience; Offline-first and multi-device).

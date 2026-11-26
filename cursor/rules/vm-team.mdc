@@ -1,0 +1,13 @@
+---
+description: Rules for agents working in a V-model team run with shared coordination files in docs/vmodel/swarm
+globs:
+alwaysApply: false
+---
+# Team rules
+
+- Read docs/vmodel/swarm/CONTEXT.md, DIGEST.md and the CHANGES.md entries after the last digest marker at task start and before finishing.
+- Write only the paths OWNERSHIP.md gives your group, or files you hold a claim on in BOARD.md.
+- CHANGES.md is append-only: one write per entry, never edit or delete an entry. Propose any API, schema, config, behavior, removal, security or performance change that others depend on, and wait for approval.
+- Execute task specs as written; if a spec is wrong, stop and report "spec mismatch".
+- Reports at most 25 lines, replies at most 10. Large outputs go to files.
+- Details: .claude/skills/v-model-engineering/references/team.md.

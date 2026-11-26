@@ -1,0 +1,14 @@
+---
+description: Database, migration and data pipeline rules
+globs: **/*.sql, **/migrations/**, **/migration/**, **/*.prisma, **/schema.rb, **/models.py, **/models/**, **/entities/**, **/repositories/**, **/dao/**, **/dags/**, **/dbt_project.yml
+alwaysApply: false
+---
+# Data rules
+
+- Every table has a primary key; foreign keys define delete behavior; invariants are unique or check constraints; NOT NULL by default; UTC timestamps with time zone; decimal for money.
+- Index foreign keys and hot predicates; composite index columns go equality first, then range.
+- No N+1 queries (join, eager load or batch); keyset pagination on large tables; parameterized queries only; no SELECT * in hot paths.
+- Version column for concurrent user edits; upserts for idempotent writes; short transactions with no network calls inside.
+- Migrations: expand, migrate, contract; each step works with the running app version; reversible; batched backfills. Ask before any migration.
+- Pipelines: idempotent reruns, watermarks, schema contracts, quality checks at each layer, dead letters for bad records.
+- Patterns and tools: .claude/skills/v-model-engineering/references/patterns.md (Relational database patterns, Data engineering patterns) and tracks.md (Data).

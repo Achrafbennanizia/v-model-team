@@ -1,0 +1,7 @@
+{
+  "name": "v-model-team",
+  "version": "1.0.0",
+  "description": "V-model engineering skill and vm-* agent team: question rounds, code map, requirements, architecture, analysis tracks, task specs, risk tiers, gate and verification.",
+  "author": { "name": "Achraf Bennani" },
+  "license": "MIT"
+}

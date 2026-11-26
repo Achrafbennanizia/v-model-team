@@ -1,0 +1,18 @@
+---
+description: V-model core rules for every task
+globs:
+alwaysApply: true
+---
+# V-model core rules
+
+- Read docs/vmodel/CODEMAP.md (if present) before exploring; then grep; read only the line ranges you need.
+- Cite evidence: a file:line you opened, a command with its output, the locked library version. Label findings confirmed, likely or suspected.
+- Check that a symbol, flag or package exists before using it; check the registry name and license; pin versions.
+- Reuse first: repo code, standard library, existing dependencies, maintained open-source libraries, off-the-shelf products; new code last.
+- KISS, DRY, YAGNI, separation of concerns, SOLID. A pattern only for a recorded problem.
+- Smallest change for the root cause; for bug fixes write the failing test first; never weaken a test.
+- Work is done when scripts/vm-gate.sh passes for the area. It prints PASS lines and failure tails only.
+- Shared interfaces (APIs, schemas, messages, exported symbols): propose in docs/vmodel/swarm/CHANGES.md and wait for approval.
+- Ask before: breaking APIs or data formats, migrations, removing features, large or copyleft dependencies, real hardware, production systems, secrets.
+- Two failed attempts at one step: stop and report. Unknown stays unknown.
+- Full workflow and team: .claude/skills/v-model-engineering/SKILL.md

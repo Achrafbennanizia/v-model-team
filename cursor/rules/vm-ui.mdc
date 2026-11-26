@@ -1,0 +1,13 @@
+---
+description: UI, usability and UI performance rules
+globs: **/*.tsx, **/*.jsx, **/*.vue, **/*.svelte, **/res/layout/**, **/*Screen.kt, **/*Activity.kt, **/*Fragment.kt, **/*View.swift, **/*.xib, **/*.storyboard
+alwaysApply: false
+---
+# UI rules
+
+- Every screen has loading, empty, error and offline states; errors say what happened and how to recover.
+- Show system status (sync state, progress); confirm or allow undo for destructive actions; keep controls consistent.
+- Accessibility (WCAG 2.2 AA): contrast, touch targets of 48 dp (Android) or 44 pt (iOS), screen-reader labels, focus order.
+- No I/O or heavy CPU work on the main thread; virtualize long lists; debounce input; load images through a library (Coil, Glide, Kingfisher).
+- UI state flows one way (MVVM or MVI); views hold no business logic.
+- Details: .claude/skills/v-model-engineering/references/principles.md (Usability) and tracks.md (Usability).

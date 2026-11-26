@@ -1,0 +1,14 @@
+---
+description: Security rules for auth, crypto, config and platform files
+globs: **/auth/**, **/security/**, **/*auth*.*, **/*crypto*.*, **/*token*.*, **/*session*.*, **/middleware/**, **/AndroidManifest.xml, **/Info.plist, **/network_security_config.xml, **/Dockerfile*, **/*.tf, **/.env*
+alwaysApply: false
+---
+# Security rules
+
+- Confidentiality, integrity, availability; least privilege; defense in depth; fail closed; check authorization on every request, on the server, for the specific object.
+- Validate input at every trust boundary; encode output; parameterized queries.
+- No secrets in code, config in git, logs or client apps; platform keystore or a secrets manager.
+- Use proven libraries for crypto, password hashing (Argon2id or bcrypt), OAuth/OIDC (PKCE on mobile) and sessions. Never write your own.
+- TLS with certificate validation everywhere; no cleartext traffic; debug flags off in release builds.
+- Scan and test only systems started for this run. Report a found secret by location, never by value.
+- Details: .claude/skills/v-model-engineering/references/tracks.md (Security) and principles.md (Security principles).
